@@ -1,0 +1,87 @@
+.emotion {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    background: radial-gradient(circle at center, #1e1b4b 0%, #0f172a 100%);
+    padding: 4rem 2rem;
+}
+
+.title {
+    font-size: 2.5rem;
+    font-family: var(--font-display);
+    color: var(--color-primary);
+    margin-bottom: 2rem;
+    text-align: center;
+}
+
+.orbsContainer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 3rem;
+    max-width: 800px;
+    position: relative;
+    z-index: 10;
+}
+
+.orbWrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.orb {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: all 0.5s ease;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.orb:hover {
+    transform: scale(1.2);
+}
+
+.orb.active {
+    transform: scale(1.5);
+    z-index: 20;
+}
+
+.orbLabel {
+    margin-top: 1rem;
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    opacity: 0.7;
+    transition: opacity 0.3s;
+}
+
+.orbWrapper:hover .orbLabel {
+    opacity: 1;
+    color: white;
+}
+
+.messageArea {
+    margin-top: 4rem;
+    min-height: 100px;
+    text-align: center;
+    max-width: 600px;
+    padding: 2rem;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 1rem;
+    backdrop-filter: blur(5px);
+}
+
+.messageText {
+    font-family: var(--font-hand);
+    font-size: 1.8rem;
+    color: var(--color-gold);
+    line-height: 1.4;
+}

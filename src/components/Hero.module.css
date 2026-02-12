@@ -1,0 +1,121 @@
+.hero {
+    position: relative;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    text-align: center;
+    color: var(--color-text);
+    z-index: 10;
+}
+
+.particles {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.content {
+    z-index: 10;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 0 20px;
+}
+
+.intro {
+    font-size: 1.5rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    font-weight: 300;
+    color: #bfdbfe;
+    /* light blue 200 equivalent */
+    margin-bottom: 2rem;
+}
+
+.name {
+    font-size: 5rem;
+    font-family: var(--font-display);
+    font-weight: 700;
+    margin-bottom: 2rem;
+    background: linear-gradient(to right, var(--color-primary), var(--color-accent), var(--color-secondary));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+    text-shadow: 0 0 30px rgba(236, 72, 153, 0.3);
+    line-height: 1.1;
+}
+
+.message {
+    font-size: 1.5rem;
+    font-family: var(--font-hand);
+    color: #cbd5e1;
+    margin-bottom: 3rem;
+    max-width: 600px;
+}
+
+.button {
+    padding: 1rem 3rem;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(var(--glass-blur));
+    border: 1px solid var(--glass-border);
+    border-radius: 9999px;
+    color: white;
+    font-weight: 600;
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 0 15px rgba(236, 72, 153, 0.3);
+}
+
+.button:hover {
+    background: rgba(255, 255, 255, 0.2);
+    transform: translateY(-2px);
+    box-shadow: 0 0 25px rgba(236, 72, 153, 0.5);
+}
+
+.arrow {
+    position: absolute;
+    bottom: 40px;
+    color: rgba(255, 255, 255, 0.5);
+    animation: bounce 2s infinite;
+    z-index: 10;
+}
+
+@keyframes bounce {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(10px);
+    }
+}
+
+
+.particle {
+    position: absolute;
+    border-radius: 50%;
+    opacity: 0.2;
+    filter: blur(20px);
+}
+
+@media (max-width: 768px) {
+    .name {
+        font-size: 3rem;
+    }
+
+    .intro {
+        font-size: 1rem;
+    }
+}

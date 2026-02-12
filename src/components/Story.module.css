@@ -1,0 +1,112 @@
+.story {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 4rem 2rem;
+    background: var(--color-bg);
+    /* Fallback */
+    background: rgba(0, 0, 0, 0.2);
+    /* Slight darken for contrast */
+    overflow: hidden;
+}
+
+.title {
+    font-size: 3rem;
+    font-family: var(--font-display);
+    color: var(--color-accent);
+    text-shadow: 0 0 10px rgba(251, 191, 36, 0.4);
+    z-index: 2;
+    margin-bottom: 3rem;
+    text-align: center;
+}
+
+/* Grid Layout simulating a "Gift Box" or organized collection */
+.giftGrid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    /* 2 columns */
+    grid-template-rows: auto;
+    gap: 1.5rem;
+    width: 100%;
+    max-width: 800px;
+    perspective: 1000px;
+}
+
+/* Make the center item span full width or center it */
+.giftGrid>*:nth-child(5) {
+    grid-column: span 2;
+    width: 60%;
+    margin: 0 auto;
+}
+
+.card {
+    background: var(--glass-bg);
+    backdrop-filter: blur(var(--glass-blur));
+    border: 1px solid var(--glass-border);
+    border-radius: 1rem;
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    position: relative;
+    overflow: hidden;
+    min-height: 250px;
+    cursor: pointer;
+    box-shadow: 0 10px 20px -5px rgba(0, 0, 0, 0.1);
+}
+
+.card:hover {
+    transform: translateY(-5px) scale(1.03);
+    border-color: var(--color-primary);
+    box-shadow: 0 20px 40px -5px rgba(236, 72, 153, 0.4);
+    z-index: 10;
+}
+
+.cardTitle {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--color-gold);
+    margin-bottom: 0.5rem;
+}
+
+.cardContent {
+    font-size: 0.95rem;
+    color: #fff;
+    line-height: 1.5;
+    flex-grow: 1;
+}
+
+.cardIcon {
+    position: absolute;
+    bottom: 10px;
+    right: 10px;
+    opacity: 0.15;
+    pointer-events: none;
+    transform: rotate(-15deg);
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 768px) {
+    .giftGrid {
+        grid-template-columns: 1fr;
+        /* Stack on mobile */
+        gap: 1rem;
+        padding: 0 1rem;
+    }
+
+    .giftGrid>*:nth-child(5) {
+        grid-column: span 1;
+        width: 100%;
+    }
+
+    .title {
+        font-size: 2rem;
+    }
+
+    .card {
+        min-height: 200px;
+    }
+}
